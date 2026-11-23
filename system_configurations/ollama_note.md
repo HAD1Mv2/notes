@@ -1,5 +1,6 @@
 - [Ollama Note](#ollama-note)
   - [Install Ollama](#install-ollama)
+  - [Check availabel downloaded models](#check-availabel-downloaded-models)
   - [Run ollama](#run-ollama)
   - [Checking Ollama still running](#checking-ollama-still-running)
   - [Stop Ollama](#stop-ollama)
@@ -11,6 +12,7 @@
       - [Step 4. Run your model](#step-4-run-your-model)
       - [Step 5. Verify your model](#step-5-verify-your-model)
     - [Alternative: Easier method!](#alternative-easier-method)
+  - [Ollama command list](#ollama-command-list)
 
 
 # Ollama Note
@@ -20,6 +22,15 @@
 In linux, run
 ``` bash
 curl -fsSL https://ollama.com/install.sh | sh
+```
+
+## Check availabel downloaded models
+
+``` bash
+ollama list 
+# or 
+ollama ls
+
 ```
 
 ## Run ollama
@@ -202,3 +213,10 @@ ollama run hf.co/Qwen/Qwen2.5-3B-Instruct-GGUF:Q4_K_M
 ```
 
 This lets Ollama retrieve the model directly from Hugging Face.
+
+
+## Ollama command list
+
+- `/bye`: Quit ollama
+- `/show info`: Show running model informations.
+- 
