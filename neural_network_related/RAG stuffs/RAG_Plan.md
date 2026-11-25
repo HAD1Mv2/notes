@@ -30,3 +30,22 @@ docker run -v ./chroma-data:/data -p 8000:8000 chromadb/chroma
 ``` bash
 uv pip install chromadbß
 ```
+
+## Suggested Initial Configuration
+
+For first experiment, I'd start with:
+
+| Component | Configuration |
+| --- | --- |
+| Embedding model | multilingual-e5-small |
+| Embedding dimensions | 384 |
+| Article chunk size | 1,000 characters |
+| Article overlap | 200 characters |
+| Table chunk size | 1,200 characters |
+| Table overlap | 0, repeat headers |
+| Embedding batch size | 32 |
+| Retrieval top-k | 5 |
+| Vector database | ChromaDB |
+| Similarity metric | Cosine |
+
+These are initial experimental settings, not necessarily optimal settings.
