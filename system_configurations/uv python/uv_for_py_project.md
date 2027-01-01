@@ -100,12 +100,33 @@ uv pip install torch==2.9.0 torchvision==0.24.0 torchaudio==2.9.0 --index-url ht
 ```
 
 
-* **Cross-platform / macOS teammates:** PyTorch doesn't publish CUDA wheels for macOS. If others share this `pyproject.toml` on macOS, attach an environment marker to `[tool.uv.sources]` (for example, `marker = "sys_platform != 'darwin'"`) so macOS doesn't fail trying to resolve `cu130` wheels.
+* **Cross-platform / macOS teammates:** PyTorch doesn't publish CUDA wheels for macOS. If others share this `pyproject.toml` on macOS, attach an environment marker to `[tool.uv.sources]` (for example, `marker = "sys_platform != 'darwin'"`) so macOS doesn't fail trying to resolve `cu130` wheels. For example:
+
+  ```toml
+  # Change this 
+
+  [tool.uv.sources]
+  torch = { index = "pytorch-cu128" }
+  torchvision = { index = "pytorch-cu128" }
+
+  # Into this
+
+  [tool.uv.sources]
+  torch = [
+      { index = "pytorch-cu128", marker = "sys_platform == 'linux'" },
+  ]
+  torchvision = [
+      { index = "pytorch-cu128", marker = "sys_platform == 'linux'" },
+  ]
+  ```
+  and the run `uv lock` in terminal followed by `uv sync` command. After you or your teammates clone the repo in mac machine, run `uv sync` also.
+
 * **Verify CUDA:** Run a quick check inside the environment:
 ```bash
 uv run python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 ```
 ---
+
 
 ## 3. Removing Dependencies (`uv remove`)
 
