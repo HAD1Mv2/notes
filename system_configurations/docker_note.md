@@ -1,3 +1,15 @@
+- [Docker Note](#docker-note)
+  - [Enable Nvidia Container Toolkit in Docker](#enable-nvidia-container-toolkit-in-docker)
+  - [Setting in docker-compose file to enable docker use GPU](#setting-in-docker-compose-file-to-enable-docker-use-gpu)
+  - [Docker Command](#docker-command)
+  - [Mount Volume](#mount-volume)
+    - [Option 1: Bind Mounts (Best for Local Development)](#option-1-bind-mounts-best-for-local-development)
+    - [Option 2: Named Volumes (Best for Database \& Production Data)](#option-2-named-volumes-best-for-database--production-data)
+    - [Short Form vs. Long Form Syntax](#short-form-vs-long-form-syntax)
+      - [Comparison of Mount Types](#comparison-of-mount-types)
+    - [How to apply changes](#how-to-apply-changes)
+
+
 # Docker Note
 Important steps in docker.
 ## Enable Nvidia Container Toolkit in Docker
@@ -100,6 +112,32 @@ services:
     env
     ```
 
+- Delete docker container
+
+  ```bash
+  # remove the stopped container
+  docker rm <container_id_or_name>
+
+  # Graceful stop and remove 
+  docker stop <container_id_or_name> && docker rm <container_id_or_name>
+
+  # Force remove
+  docker rm -f <container_id_or_name>
+
+  ```
+
+- Check pulled docker images
+  
+  ```bash
+  docker images
+  ```
+
+- Delete a docker image
+  
+  ```bash
+  docker rmi <image_id_or_name:tag>
+  ```
+  
 ## Mount Volume 
 
 To mount a volume or directory in Docker Compose, you add a volumes block inside your service configuration within the compose.yaml (or docker-compose.yml) file. [1](https://docs.docker.com/engine/storage/volumes/), [2](https://www.geeksforgeeks.org/devops/docker-compose-volumes-for-container-data/)
